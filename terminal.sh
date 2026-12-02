@@ -69,3 +69,46 @@ source ~/.zshrc
 4.0K    styles.css
 
 
+#13 ¿Cuántas peticiones hay?
+❯ wc -l access.log
+1200 access.log
+
+#14¿Cuántas tienen código 404?
+❯ awk '$9 == 404' access.log | wc -l
+138
+
+#15 ¿Cuántas hay por cada código? (pista: awk, sort, uniq -c)
+❯ awk '{print $9}' access.log | sort | uniq -c
+   1021 200
+    138 404
+     41 500
+
+#16¿Qué rutas dan 404 y cuántas veces?
+❯ awk '$9 == 404 {print $7}' access.log | sort | uniq -c
+     93 /assets/sponsors.png
+     45 /registro
+
+#17 ¿Cuáles son las 3 IP con más peticiones?
+❯ awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -n 3
+    103 187.190.45.12
+    103 177.248.9.130
+     92 201.141.22.87
+
+#18¿A qué hora fue el primer error 500 y a qué hora el último?
+❯ awk '$9 == 500 {print $4}' access.log | head -n 1
+[20/Nov/2026:13:40:02
+awk '$9 == 500 {print $4}' access.log | tail -n 1
+[20/Nov/2026:14:09:57
+
+#19 ¿Cuántas peticiones vienen de un iPhone?
+❯ grep -ic "iPhone" access.log
+307
+#20 Guardar el resultado del 15 en status-summary.txt.
+❯ awk '{print $9}' access.log | sort | uniq -c > status-summary.txt
+❯ ls
+access.log  status-summary.txt
+❯ cat status-summary.txt
+   1021 200
+    138 404
+     41 500
+
