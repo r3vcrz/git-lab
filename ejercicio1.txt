@@ -1,0 +1,10 @@
+                                                                       ejercicio1.txt *
+#1 Crear la rama feature-a, hacer un commit y regresar a main. ¿El archivo nuevo está main?
+
+no,todos los cambios que se realicen se quedan en la rama donde trabajamos,en este caso se queda en feature-a
+
+#2 Fusionar feature-a en main. ¿Qué tipo de fusión hizo Git?
+
+es un tipo de fusión Fast-forward
+
+
